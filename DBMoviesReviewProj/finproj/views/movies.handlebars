@@ -1,0 +1,32 @@
+<div class="card">
+  <h2>Movie Listings</h2>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Director</th>
+      <th>Genre</th>
+      <th>Release Date</th>
+      <th>Average Rating</th>
+      <th>Actions</th>
+    </tr>
+    {{#each movies}}
+    <tr>
+      <td>{{this.title}}</td>
+      <td>{{this.director}}</td>
+      <td>{{this.genre}}</td>
+      <td>{{this.release_date}}</td>
+      <td>{{this.avg_rating}}</td>
+      <td>
+        <a href="/reviews/{{this.movie_id}}">View Reviews</a><br>
+        <a href="/add_review/{{this.movie_id}}">Add Review</a><br>
+        <a href="/add_rating/{{this.movie_id}}">Add Rating</a><br>
+        <form method="post" action="/add_to_watchlist" style="display:inline;">
+          <input type="hidden" name="movie_id" value="{{this.movie_id}}">
+          <input type="submit" value="Add to Watchlist">
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </table>
+  <p><a href="/">Home</a></p>
+</div>

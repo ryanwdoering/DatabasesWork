@@ -1,0 +1,9 @@
+<div class="card">
+  <h2>Add Rating for {{movie.title}}</h2>
+  <form method="post" action="/add_rating">
+    <input type="hidden" name="movie_id" value="{{movie.movie_id}}">
+    <input type="number" name="rating" min="1" max="5" placeholder="Rating" required><br>
+    <input type="submit" value="Submit">
+  </form>
+  <p><a href="/movies">Back to Movies</a></p>
+</div>

@@ -1,0 +1,22 @@
+<div class="card">
+  <h2>Movie Reviews</h2>
+  <table>
+    <tr>
+      <th>Movie Title</th>
+      <th>User</th>
+      <th>Rating</th>
+      <th>Review</th>
+    </tr>
+    {{#each reviews}}
+    <tr>
+      <td>{{this.title}}</td>
+      <td>{{this.username}}</td>
+      <td>{{this.rating}}</td>
+      <td>{{this.review_text}}</td>
+    </tr>
+    {{/each}}
+  </table>
+  <p><a href="/add_review/{{movie_id}}">Add Review</a></p>
+  <p><a href="/movies">Back to Movies</a></p>
+  <p><a href="/">Home</a></p>
+</div>

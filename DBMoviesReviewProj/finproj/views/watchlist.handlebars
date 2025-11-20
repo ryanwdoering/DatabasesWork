@@ -1,0 +1,25 @@
+<div class="card">
+  <h2>My Watchlist</h2>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Director</th>
+      <th>Added Date</th>
+      <th>Actions</th>
+    </tr>
+    {{#each watchlist}}
+    <tr>
+      <td>{{this.title}}</td>
+      <td>{{this.director}}</td>
+      <td>{{this.added_date}}</td>
+      <td>
+        <form method="post" action="/remove_from_watchlist" style="display:inline;">
+          <input type="hidden" name="watchlist_id" value="{{this.watchlist_id}}">
+          <input type="submit" value="Remove from Watchlist">
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </table>
+  <p><a href="/movies">Back to Movies</a></p>
+</div>

@@ -1,0 +1,26 @@
+
+<div class="card">
+  <h2>User Ratings</h2>
+  <table>
+    <tr>
+      <th>Movie Title</th>
+      <th>Rating</th>
+      <th>Actions</th>
+    </tr>
+    {{#each ratings}}
+    <tr>
+      <td>{{this.title}}</td>
+      <td>{{this.rating_value}}</td>
+      <td>
+        <form method="post" action="/update_rating" style="display:inline;">
+          <input type="hidden" name="user_id" value="{{this.user_id}}">
+          <input type="hidden" name="movie_id" value="{{this.movie_id}}">
+          <input type="number" name="rating_value" value="{{this.rating_value}}" min="1" max="5" required>
+          <input type="submit" value="Update">
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </table>
+  <p><a href="/movies">Back to Movies</a></p>
+</div>
